@@ -1,0 +1,5 @@
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_super_admin(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.get_user_org(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_org_admin(uuid, uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_active_member(uuid, uuid) TO authenticated;

@@ -1,0 +1,16 @@
+project_id = "dsgnfgazhpkvwkeoatjq"
+
+[functions.extract-quotation]
+verify_jwt = false
+
+[functions.quotation-assistant]
+verify_jwt = false
+
+[functions.approve-onboarding]
+verify_jwt = false
+
+[functions.invite-member]
+verify_jwt = false
+
+[functions.accept-invite]
+verify_jwt = false

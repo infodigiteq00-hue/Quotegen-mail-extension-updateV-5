@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Industrial SaaS — deep ink + electric indigo */
+    --background: 220 25% 98%;
+    --foreground: 222 47% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 8%;
+
+    --primary: 222 89% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 95% 62%;
+
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 222 47% 8%;
+
+    --muted: 220 20% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 222 89% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 60% 38%;
+    --warning: 38 92% 50%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 222 89% 50%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 89% 45%), hsl(220 95% 60%));
+    --gradient-glow: radial-gradient(ellipse at top, hsl(222 89% 55% / 0.22), transparent 60%);
+    --gradient-mesh: linear-gradient(135deg, hsl(220 30% 98%) 0%, hsl(220 40% 96%) 50%, hsl(222 50% 94%) 100%);
+
+    --shadow-sm: 0 1px 2px hsl(222 47% 8% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(222 47% 8% / 0.06), 0 2px 4px -2px hsl(222 47% 8% / 0.04);
+    --shadow-lg: 0 12px 40px -12px hsl(222 89% 40% / 0.18);
+    --shadow-glow: 0 0 0 1px hsl(222 89% 50% / 0.12), 0 8px 32px -8px hsl(222 89% 50% / 0.4);
+
+    --transition-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 220 25% 96%;
+    --card: 222 40% 9%;
+    --card-foreground: 220 25% 96%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 220 25% 96%;
+    --primary: 234 85% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 220 25% 96%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 234 85% 60%;
+    --accent-foreground: 222 47% 6%;
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 234 85% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .font-serif { font-family: 'Geist', 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.04em; }
+  .font-display { font-family: 'Geist', 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.04em; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-mesh { background: var(--gradient-mesh); }
+  .bg-gradient-glow { background: var(--gradient-glow); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-elegant { box-shadow: var(--shadow-lg); }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@media print {
+  /* Force browsers to print background colors / images exactly as on screen.
+     Without this, table header fills, category row tints, etc. drop out in the PDF. */
+  html, body, .print-source, .print-source * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  /* Collapse the underlying app layout so it can't contribute blank pages */
+  html, body, #root { min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: white !important; overflow: visible !important; }
+  body > :not(#root),
+  #root > div > :not(.print-source),
+  .no-print { display: none !important; }
+  body * { visibility: hidden; }
+  .print-source, .print-source * { visibility: visible; }
+  .print-source { display: block !important; position: static !important; inset: auto !important; width: 210mm !important; height: auto !important; overflow: visible !important; }
+  .print-source .print-measurement-layer { display: none !important; visibility: hidden !important; }
+  .print-source .quotation-doc,
+  .print-source .quotation-doc > div:last-child { display: block !important; width: 210mm !important; height: auto !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+  /* Force any layout-affecting ancestor to take no space in print */
+  body, #root, #root > div, main, header, footer, aside, section,
+  .min-h-screen { min-height: 0 !important; height: auto !important; }
+  .print-source .print-area {
+    box-shadow: none !important;
+    margin: 0 !important;
+    /* Shrink fractionally below A4 to avoid sub-pixel overflow that spawns a blank page */
+    width: 210mm !important;
+    height: 296mm !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-source .print-area:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  @page { margin: 0; size: A4; }
+}
